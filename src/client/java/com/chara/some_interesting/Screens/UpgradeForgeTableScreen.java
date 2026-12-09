@@ -3,7 +3,7 @@ package com.chara.some_interesting.Screens;
 import com.chara.some_interesting.Menu.UpgradeForgeTableMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,9 +23,9 @@ public class UpgradeForgeTableScreen extends AbstractContainerScreen<UpgradeForg
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
                 this.leftPos, this.topPos,
                 0.0f, 0.0f,
                 this.imageWidth, this.imageHeight,

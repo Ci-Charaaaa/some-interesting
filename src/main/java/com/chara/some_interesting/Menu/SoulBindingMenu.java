@@ -43,7 +43,7 @@ public class SoulBindingMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
                 this.addSlot(new Slot(craftSlots, col + row * 3,
-                        GRID_X + col * SLOT, GRID_Y + row * SLOT));
+                        GRID_X + col * SLOT, GRID_Y + row * SLOT, Slot.Section.INPUT));
             }
         }
 
@@ -60,11 +60,11 @@ public class SoulBindingMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9,
-                        INV_X + col * SLOT, INV_Y + row * SLOT));
+                        INV_X + col * SLOT, INV_Y + row * SLOT, Slot.Section.INVENTORY));
             }
         }
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(playerInventory, col, INV_X + col * SLOT, HOTBAR_Y));
+            this.addSlot(new Slot(playerInventory, col, INV_X + col * SLOT, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 

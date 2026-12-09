@@ -140,7 +140,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
             for (int col = 0; col < 3; col++) {
                 int idx = col + row * 3;
                 int sx = MAT_X + col * SLOT, sy = MAT_Y + row * SLOT;
-                this.addSlot(new Slot(container, idx, sx, sy) {
+                this.addSlot(new Slot(container, idx, sx, sy, Slot.Section.INPUT) {
                     @Override
                     public void setChanged() {
                         super.setChanged();
@@ -151,7 +151,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         }
 
         // 工具槽（变更时刷新配方）
-        this.addSlot(new Slot(container, TOOL_SLOT_IDX, TOOL_X, TOOL_Y) {
+        this.addSlot(new Slot(container, TOOL_SLOT_IDX, TOOL_X, TOOL_Y, Slot.Section.INPUT) {
             @Override
             public void setChanged() {
                 super.setChanged();
@@ -160,7 +160,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         });
 
         // 结果槽
-        this.addSlot(new Slot(container, RESULT_SLOT_IDX, RESULT_X, RESULT_Y) {
+        this.addSlot(new Slot(container, RESULT_SLOT_IDX, RESULT_X, RESULT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) { return false; }
 
@@ -191,12 +191,12 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(inventory, col + row * 9 + 9,
-                        INV_X + col * SLOT, INV_Y + row * SLOT));
+                        INV_X + col * SLOT, INV_Y + row * SLOT, Slot.Section.INVENTORY));
             }
         }
         // 快捷栏
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, INV_X + col * SLOT, HOTBAR_Y));
+            this.addSlot(new Slot(inventory, col, INV_X + col * SLOT, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 

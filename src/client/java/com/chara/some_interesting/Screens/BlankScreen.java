@@ -36,8 +36,8 @@ public class BlankScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int panelX = (this.width - PANEL_WIDTH) / 2;
         int panelY = (this.height - PANEL_HEIGHT) / 2;
 
@@ -49,8 +49,8 @@ public class BlankScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         int panelX = (this.width - PANEL_WIDTH) / 2;
         int panelY = (this.height - PANEL_HEIGHT) / 2;
@@ -80,8 +80,8 @@ public class BlankScreen extends Screen {
 
             graphics.text(this.font, stack.getHoverName(), itemX + 22, itemY + 4, 0xFFFFFFFF);
 
-            if (mouseX >= itemX && mouseX < itemX + 16 && mouseY >= itemY && mouseY < itemY + 16) {
-                graphics.setTooltipForNextFrame(this.font, stack, mouseX, mouseY);
+            if (graphics.mouseX() >= itemX && graphics.mouseX() < itemX + 16 && graphics.mouseY() >= itemY && graphics.mouseY() < itemY + 16) {
+                graphics.setTooltipForNextFrame(this.font, stack, graphics.mouseX(), graphics.mouseY());
             }
         }
 

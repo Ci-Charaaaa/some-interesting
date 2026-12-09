@@ -118,8 +118,8 @@ public class SoulBindingScreen extends AbstractContainerScreen<SoulBindingMenu> 
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int x = this.leftPos;
         int y = this.topPos;
         int w = this.imageWidth;
@@ -161,8 +161,8 @@ public class SoulBindingScreen extends AbstractContainerScreen<SoulBindingMenu> 
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         int x = this.leftPos;
         int y = this.topPos;
@@ -223,8 +223,8 @@ public class SoulBindingScreen extends AbstractContainerScreen<SoulBindingMenu> 
                             itemX + 22, itemY + 13, 0xFF666666);
                 }
 
-                if (mouseX >= itemX && mouseX < itemX + 16 && mouseY >= itemY && mouseY < itemY + 16) {
-                    graphics.setTooltipForNextFrame(this.font, stack, mouseX, mouseY);
+                if (graphics.mouseX() >= itemX && graphics.mouseX() < itemX + 16 && graphics.mouseY() >= itemY && graphics.mouseY() < itemY + 16) {
+                    graphics.setTooltipForNextFrame(this.font, stack, graphics.mouseX(), graphics.mouseY());
                 }
             }
 

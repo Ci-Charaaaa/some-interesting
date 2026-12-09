@@ -4,7 +4,7 @@ This file provides context for AI coding assistants working on this project.
 
 ## Project Overview
 - **Type**: Minecraft Fabric Mod
-- **Minecraft Version**: 26.1.1 (main branch), 26.2 (branch26.2), 26.3 (branch26.3)
+- **Minecraft Version**: 26.1.1 (main branch), 26.2 (branch26.2), 26.3 (branch26.3), 26.4 (branch26.4)
 - **Java Version**: 25
 - **Fabric Loader**: 0.19.2
 - **Fabric Loom**: 1.16-SNAPSHOT
@@ -38,6 +38,12 @@ src/client/resources/  # Client mixin config
 - MC 26.x colors: text rendering requires ARGB format (e.g., `0xFFFFFFFF` not `0xFFFFFF`)
 - MC 26.3: block codecs removed (`Block.CODEC`, `codec()`, `simpleCodec` no longer exist)
 - MC 26.3: GLFW replaced by SDL; use `InputConstants.KEY_*` instead of `org.lwjgl.glfw.GLFW`
+- MC 26.4: `SoundType` removed; use `Properties.sound(BlockSoundSets.WOOD)` (`net.minecraft.world.level.block.sounds.BlockSoundSets`)
+- MC 26.4: `Slot` ctor needs a `Slot.Section` (INPUT/RESULT/INVENTORY/HOTBAR/...)
+- MC 26.4: GUI blit uses `GuiPipeline.TEXTURED` (was `RenderPipelines.GUI_TEXTURED`)
+- MC 26.4: `extractBackground`/`extractRenderState` take only `GuiGraphicsExtractor`; mouse via `graphics.mouseX()/mouseY()`
+- MC 26.4: menu screens register via `Registry.register(BuiltInClientRegistries.MENU_SCREEN, menuTypeId, ctor)`
+- MC 26.4: requires Loom 1.20+ (Gradle >= 9.9)
 - Run configs: `.idea/runConfigurations/` use `$PROJECT_DIR$` for paths
 
 ## Architecture Notes
