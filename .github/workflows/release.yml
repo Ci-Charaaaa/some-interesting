@@ -86,7 +86,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "release $TAG already exists, replacing assets"
             gh release upload "$TAG" "$JAR" --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES" --draft=false
           else
             gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
           fi
