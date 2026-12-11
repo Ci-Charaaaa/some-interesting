@@ -19,12 +19,12 @@ import net.minecraft.world.item.component.TooltipProvider;
 
 import java.util.function.Consumer;
 
-public record FlintAndSteelEnhanceComponent(int normal_count, boolean has_lit_portal, boolean is_adept, boolean is_synchronized, boolean is_soulbound) implements TooltipProvider {
+public record FlintAndSteelEnhanceComponent(int normal_count, int creeper_count, boolean is_adept, boolean is_synchronized, boolean is_soulbound) implements TooltipProvider {
 
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltip, TooltipFlag flag, DataComponentGetter components) {
         var cfg = ModConfig.get().flint;
-        String missionStatus = "§7" + (has_lit_portal ? "1" : "0") + "§8/§71";
+        String missionStatus = missionStatus(cfg);
         if (is_soulbound) {
             tooltip.accept(Component.translatable("item.some-interesting.soulbound").withStyle(ChatFormatting.GOLD));
             tooltip.accept(Component.translatable("item.some-interesting.fs_normal_count.info", this.normal_count, "MAX").withStyle(ChatFormatting.DARK_GRAY));
@@ -44,6 +44,14 @@ public record FlintAndSteelEnhanceComponent(int normal_count, boolean has_lit_po
         }
     }
 
+    private String missionStatus(ModConfig.FlintConfig cfg) {
+        if (is_soulbound) {
+            return "\u00a7a" + this.creeper_count;
+        }
+        int target = is_synchronized ? cfg.soulCreeperCount : cfg.syncCreeperCount;
+        return "\u00a77" + this.creeper_count + "\u00a78/\u00a77" + target;
+    }
+
     public static void initialize(){
         ItemComponentTooltipProviderRegistry.addAfter(DataComponents.DAMAGE, FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT);
     }
@@ -51,11 +59,13 @@ public record FlintAndSteelEnhanceComponent(int normal_count, boolean has_lit_po
     public static final Codec<FlintAndSteelEnhanceComponent> CODEC = RecordCodecBuilder.create(builder -> {
         return builder.group(
                 Codec.INT.optionalFieldOf("normal_count",0).forGetter(FlintAndSteelEnhanceComponent::normal_count),
-                Codec.BOOL.optionalFieldOf("has_lit_portal", false).forGetter(FlintAndSteelEnhanceComponent::has_lit_portal),
+                Codec.INT.optionalFieldOf("creeper_count", 0).forGetter(FlintAndSteelEnhanceComponent::creeper_count),
+                Codec.BOOL.optionalFieldOf("has_lit_portal", false).forGetter(c -> c.creeper_count > 0),
                 Codec.BOOL.optionalFieldOf("adept", false).forGetter(FlintAndSteelEnhanceComponent::is_adept),
                 Codec.BOOL.optionalFieldOf("synchronized", false).forGetter(FlintAndSteelEnhanceComponent::is_synchronized),
                 Codec.BOOL.optionalFieldOf("soulbound", false).forGetter(FlintAndSteelEnhanceComponent::is_soulbound)
-        ).apply(builder, FlintAndSteelEnhanceComponent::new);
+        ).apply(builder, (normal, creepers, legacyLit, adept, sync, soul) ->
+                new FlintAndSteelEnhanceComponent(normal, Math.max(creepers, legacyLit ? 1 : 0), adept, sync, soul));
     });
 
     public static final DataComponentType<FlintAndSteelEnhanceComponent> FS_PROFICIENCY_COMPONENT = Registry.register(

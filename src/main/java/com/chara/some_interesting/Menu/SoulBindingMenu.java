@@ -1,6 +1,8 @@
 package com.chara.some_interesting.Menu;
 
+import com.chara.some_interesting.BindingStoneItem;
 import com.chara.some_interesting.BoundItemStorage;
+import com.chara.some_interesting.ModNetworking;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -50,10 +52,16 @@ public class SoulBindingMenu extends AbstractContainerMenu {
         this.addSlot(new ResultSlot(player, craftSlots, resultSlots, 0, RESULT_X, RESULT_Y) {
             @Override
             public void onTake(Player p, ItemStack stack) {
-                if (!playerKey.isEmpty() && selectedIndex >= 0) {
-                    BoundItemStorage.get().setCooldown(playerKey, selectedIndex);
-                }
                 super.onTake(p, stack);
+                if (p instanceof net.minecraft.server.level.ServerPlayer serverPlayer
+                        && !playerKey.isEmpty() && selectedIndex >= 0) {
+                    BoundItemStorage.get().removeBoundItem(serverPlayer, selectedIndex, selectedBoundItem.getItem());
+                    selectedBoundItem = ItemStack.EMPTY;
+                    selectedIndex = -1;
+                    resultSlots.setItem(0, ItemStack.EMPTY);
+                    resultSlots.setRecipeUsed(null);
+                    ModNetworking.syncBoundItems(serverPlayer);
+                }
             }
         });
 
@@ -85,8 +93,7 @@ public class SoulBindingMenu extends AbstractContainerMenu {
         Level level = player.level();
         if (!(level instanceof ServerLevel serverLevel)) return;
 
-        if (selectedBoundItem.isEmpty()
-                || BoundItemStorage.get().isOnCooldown(playerKey, selectedIndex)) {
+        if (selectedBoundItem.isEmpty()) {
             resultSlots.setItem(0, ItemStack.EMPTY);
             resultSlots.setRecipeUsed(null);
             return;
@@ -101,6 +108,9 @@ public class SoulBindingMenu extends AbstractContainerMenu {
             if (recipeResult.is(selectedBoundItem.getItem())) {
                 ItemStack output = selectedBoundItem.copy();
                 output.set(DataComponents.DAMAGE, 0);
+                output.remove(BindingStoneItem.SOUL_BOUND);
+                output.remove(BindingStoneItem.BIND_TIME);
+                output.remove(BindingStoneItem.FAVORITED);
                 resultSlots.setItem(0, output);
                 resultSlots.setRecipeUsed(recipe.get());
                 return;

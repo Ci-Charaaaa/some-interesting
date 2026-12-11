@@ -82,4 +82,11 @@ jobs:
 
           NOTES=$(printf '%s\n\n---\n\n适用版本：%s\n\n文件：%s\n' "$COMMIT_MSG" "$TARGET" "$JAR_NAME")
 
-          gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
+          # 同一 tag 重复发布时替换既有资产，而不是失败退出
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG already exists, replacing assets"
+            gh release upload "$TAG" "$JAR" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
+          fi

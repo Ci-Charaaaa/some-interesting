@@ -30,7 +30,7 @@
 
   "item.some-interesting.swords.synchronized.text.info": "§6✦ %1$s を極めました！",
   "item.some-interesting.swords.synchronized.repair_reset": "  §a✔ エンチャント修繕コストをリセット",
-  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ 最大耐久値 +20%%（現在：%1$s）",
+  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ 最大耐久値 +50%%（現在：%1$s）",
   "item.some-interesting.swords.synchronized.damage_up": "  §a✔ ダメージ +%1$s",
 
   "item.some-interesting.swords.soulbound.text.info": "§6✦ %1$s と魂の絆を結びました！",
@@ -433,7 +433,8 @@
   "config.some-interesting.adept_lure": "熟達 釣り効率",
   "config.some-interesting.sync_lure": "調和 釣り効率",
   "config.some-interesting.soul_lure": "魂の絆 釣り効率",
-  "config.some-interesting.soul_requires_creeper": "魂の絆にクリーパー着火が必要",
+  "config.some-interesting.sync_creeper": "調和に必要なクリーパー着火数",
+  "config.some-interesting.soul_creeper": "魂の絆に必要なクリーパー着火数",
 
   "advancements.some-interesting.root.title": "Some Interesting",
   "advancements.some-interesting.root.description": "奇抜なアイデアはここから始まる",
