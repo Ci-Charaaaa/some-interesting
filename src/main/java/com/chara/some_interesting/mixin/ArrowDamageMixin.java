@@ -39,7 +39,7 @@ public class ArrowDamageMixin {
 
         double multiplier = 1.0;
 
-        ItemStack weapon = player.getMainHandItem();
+        ItemStack weapon = stack;
         if (weapon.is(Items.BOW)) {
             BowEnhanceComponent comp = weapon.getOrDefault(
                     BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,

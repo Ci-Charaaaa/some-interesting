@@ -11,22 +11,30 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.LevelResource;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.*;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public class BoundItemStorage {
 
-    private static final long COOLDOWN_MS = 24 * 60 * 60 * 1000L;
-    private static final String COOLDOWNS_KEY = "__cooldowns__";
+    private static final String LEGACY_COOLDOWNS_KEY = "__cooldowns__";
+    private static final DateTimeFormatter BROKEN_SUFFIX_FMT = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
     private static final BoundItemStorage INSTANCE = new BoundItemStorage();
     private final Map<String, List<ItemStack>> boundItems = new HashMap<>();
-    private final Map<String, Map<Integer, Long>> craftCooldowns = new HashMap<>();
+    private boolean dirty = false;
 
     public static BoundItemStorage get() {
         return INSTANCE;
@@ -40,33 +48,31 @@ public class BoundItemStorage {
         return player.getScoreboardName();
     }
 
+    public void markDirty() {
+        this.dirty = true;
+    }
+
     public void addBoundItem(ServerPlayer player, ItemStack stack) {
         String key = getPlayerKey(player);
         boundItems.computeIfAbsent(key, k -> new ArrayList<>()).add(stack.copy());
+        this.dirty = true;
     }
 
     public List<ItemStack> getBoundItems(ServerPlayer player) {
         return boundItems.getOrDefault(getPlayerKey(player), List.of());
     }
 
-    public boolean isOnCooldown(String playerKey, int itemIndex) {
-        Map<Integer, Long> cooldowns = craftCooldowns.get(playerKey);
-        if (cooldowns == null) return false;
-        Long lastCraft = cooldowns.get(itemIndex);
-        if (lastCraft == null) return false;
-        return System.currentTimeMillis() - lastCraft < COOLDOWN_MS;
-    }
-
-    public long getRemainingCooldownMs(String playerKey, int itemIndex) {
-        Map<Integer, Long> cooldowns = craftCooldowns.get(playerKey);
-        if (cooldowns == null) return 0;
-        Long lastCraft = cooldowns.get(itemIndex);
-        if (lastCraft == null) return 0;
-        return Math.max(0, COOLDOWN_MS - (System.currentTimeMillis() - lastCraft));
-    }
-
-    public void setCooldown(String playerKey, int itemIndex) {
-        craftCooldowns.computeIfAbsent(playerKey, k -> new HashMap<>()).put(itemIndex, System.currentTimeMillis());
+    public boolean removeBoundItem(ServerPlayer player, int index, Item expectedItem) {
+        String key = getPlayerKey(player);
+        List<ItemStack> items = boundItems.get(key);
+        if (items == null || index < 0 || index >= items.size()) return false;
+        if (!items.get(index).is(expectedItem)) return false;
+        items.remove(index);
+        if (items.isEmpty()) {
+            boundItems.remove(key);
+        }
+        this.dirty = true;
+        return true;
     }
 
     private Path getSavePath(MinecraftServer server) {
@@ -74,9 +80,9 @@ public class BoundItemStorage {
     }
 
     public void save(MinecraftServer server) {
-        if (boundItems.isEmpty() && craftCooldowns.isEmpty()) return;
-
         Path path = getSavePath(server);
+        if (!this.dirty && Files.exists(path)) return;
+
         RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, server.registryAccess());
         CompoundTag root = new CompoundTag();
         int totalItems = 0;
@@ -92,20 +98,17 @@ public class BoundItemStorage {
             totalItems += list.size();
         }
 
-        CompoundTag cooldownTag = new CompoundTag();
-        for (Map.Entry<String, Map<Integer, Long>> entry : craftCooldowns.entrySet()) {
-            CompoundTag playerCd = new CompoundTag();
-            for (Map.Entry<Integer, Long> cd : entry.getValue().entrySet()) {
-                playerCd.putLong(cd.getKey().toString(), cd.getValue());
-            }
-            cooldownTag.put(entry.getKey(), playerCd);
-        }
-        root.put(COOLDOWNS_KEY, cooldownTag);
-
+        Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
         try {
             Files.createDirectories(path.getParent());
-            NbtIo.writeCompressed(root, path);
-            SomeInteresting.LOGGER.info("[BoundItems] Saved {} items for {} players to {}", totalItems, boundItems.size(), path);
+            NbtIo.writeCompressed(root, tmp);
+            try {
+                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (IOException atomicFailed) {
+                Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING);
+            }
+            this.dirty = false;
+            SomeInteresting.LOGGER.debug("[BoundItems] Saved {} items for {} players to {}", totalItems, boundItems.size(), path);
         } catch (IOException e) {
             SomeInteresting.LOGGER.error("[BoundItems] Failed to save to {}", path, e);
         }
@@ -119,33 +122,22 @@ public class BoundItemStorage {
         }
 
         RegistryOps<Tag> ops = RegistryOps.create(NbtOps.INSTANCE, server.registryAccess());
+        CompoundTag root;
 
         try {
-            CompoundTag root = NbtIo.readCompressed(path, NbtAccounter.unlimitedHeap());
-            boundItems.clear();
-            craftCooldowns.clear();
+            root = NbtIo.readCompressed(path, NbtAccounter.unlimitedHeap());
+        } catch (Exception e) {
+            SomeInteresting.LOGGER.error("[BoundItems] Failed to read {} , keeping the original file for recovery", path, e);
+            backupBrokenFile(path);
+            return;
+        }
+
+        try {
+            Map<String, List<ItemStack>> loaded = new HashMap<>();
             int totalItems = 0;
 
-            Optional<CompoundTag> cooldownOpt = root.getCompound(COOLDOWNS_KEY);
-            if (cooldownOpt.isPresent()) {
-                CompoundTag cooldownTag = cooldownOpt.get();
-                for (String playerKey : cooldownTag.keySet()) {
-                    Optional<CompoundTag> playerCdOpt = cooldownTag.getCompound(playerKey);
-                    if (playerCdOpt.isPresent()) {
-                        CompoundTag playerCd = playerCdOpt.get();
-                        Map<Integer, Long> cdMap = new HashMap<>();
-                        for (String idx : playerCd.keySet()) {
-                            cdMap.put(Integer.parseInt(idx), playerCd.getLong(idx).orElse(0L));
-                        }
-                        if (!cdMap.isEmpty()) {
-                            craftCooldowns.put(playerKey, cdMap);
-                        }
-                    }
-                }
-            }
-
             for (String key : root.keySet()) {
-                if (key.equals(COOLDOWNS_KEY)) continue;
+                if (key.equals(LEGACY_COOLDOWNS_KEY)) continue;
                 ListTag list = root.getListOrEmpty(key);
                 List<ItemStack> items = new ArrayList<>();
                 for (int i = 0; i < list.size(); i++) {
@@ -155,18 +147,34 @@ public class BoundItemStorage {
                           .ifError(err -> SomeInteresting.LOGGER.warn("[BoundItems] Decode failed: {}", err.message()));
                 }
                 if (!items.isEmpty()) {
-                    boundItems.put(key, items);
+                    loaded.put(key, items);
                     totalItems += items.size();
                 }
             }
+
+            boundItems.clear();
+            boundItems.putAll(loaded);
+            this.dirty = false;
             SomeInteresting.LOGGER.info("[BoundItems] Loaded {} items for {} players from {}", totalItems, boundItems.size(), path);
+        } catch (Exception e) {
+            SomeInteresting.LOGGER.error("[BoundItems] Failed to parse {} , keeping the original file for recovery", path, e);
+            backupBrokenFile(path);
+        }
+    }
+
+    private void backupBrokenFile(Path path) {
+        String suffix = BROKEN_SUFFIX_FMT.format(LocalDateTime.now());
+        Path target = path.resolveSibling(path.getFileName() + ".broken-" + suffix);
+        try {
+            Files.move(path, target, StandardCopyOption.REPLACE_EXISTING);
+            SomeInteresting.LOGGER.error("[BoundItems] Original file moved to {} , please check it manually", target);
         } catch (IOException e) {
-            SomeInteresting.LOGGER.error("[BoundItems] Failed to load from {}", path, e);
+            SomeInteresting.LOGGER.error("[BoundItems] Failed to move broken file {}", path, e);
         }
     }
 
     public void clear() {
         boundItems.clear();
-        craftCooldowns.clear();
+        this.dirty = false;
     }
 }

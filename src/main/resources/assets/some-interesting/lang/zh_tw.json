@@ -434,6 +434,22 @@
   "config.some-interesting.sync_lure": "精通 釣魚效率",
   "config.some-interesting.soul_lure": "靈魂 釣魚效率",
   "config.some-interesting.soul_requires_creeper": "靈魂相通需點燃苦力怕",
+  "advancements.some-interesting.side.jump_apple.description": "製作並吃下一個跳躍蘋果",
+  "advancements.some-interesting.side.jump_apple.title": "我要起飛了！",
+  "advancements.some-interesting.side.eat_leaves.description": "第一次食用樹葉",
+  "advancements.some-interesting.side.eat_leaves.title": "食草動物",
+  "advancements.some-interesting.side.eat_acacia.description": "吃到金合歡樹葉導致中毒",
+  "advancements.some-interesting.side.eat_acacia.title": "哎呀，壞肚子了！",
+  "advancements.some-interesting.root.description": "一切奇思妙想，從此開始",
+  "advancements.some-interesting.root.title": "Some Interesting",
+  "advancements.some-interesting.proficiency.sync.description": "任意一件裝備達到「精通」等級",
+  "advancements.some-interesting.proficiency.sync.title": "似乎逐漸掌握了！",
+  "advancements.some-interesting.proficiency.soul.description": "任意一件裝備達到「靈魂相通」等級",
+  "advancements.some-interesting.proficiency.soul.title": "我能感受到，它正與我緊緊相連",
+  "advancements.some-interesting.proficiency.bound.description": "使用綁定粉將一件靈魂相通的物品綁定",
+  "advancements.some-interesting.proficiency.bound.title": "現在，我們將永不分離",
+  "advancements.some-interesting.proficiency.adept.description": "任意一件裝備達到「粗通」等級",
+  "advancements.some-interesting.proficiency.adept.title": "欸？似乎有什麼不一樣",
 
   "creativeTab.some-interesting": "CCChara的測試模組"
 }

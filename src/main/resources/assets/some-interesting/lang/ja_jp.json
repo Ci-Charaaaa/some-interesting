@@ -30,7 +30,7 @@
 
   "item.some-interesting.swords.synchronized.text.info": "§6✦ %1$s を極めました！",
   "item.some-interesting.swords.synchronized.repair_reset": "  §a✔ エンチャント修繕コストをリセット",
-  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ 最大耐久値 +20%%（現在：%1$s）",
+  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ 最大耐久値 +50%%（現在：%1$s）",
   "item.some-interesting.swords.synchronized.damage_up": "  §a✔ ダメージ +%1$s",
 
   "item.some-interesting.swords.soulbound.text.info": "§6✦ %1$s と魂の絆を結びました！",

@@ -71,6 +71,10 @@ public class SoulBindingScreen extends AbstractContainerScreen<SoulBindingMenu> 
     public boolean mouseClicked(MouseButtonEvent event, boolean bl) {
         List<ItemStack> items = ClientBoundItemData.getBoundItems();
         if (items.isEmpty()) return super.mouseClicked(event, bl);
+        if (selectedIndex >= items.size()) {
+            selectedIndex = -1;
+            scrollOffset = 0;
+        }
         int[] order = buildDisplayOrder(items);
         int scrollMax = Math.max(0, order.length - 4);
         int visibleCount = Math.min(order.length - scrollOffset, 4);
@@ -178,6 +182,10 @@ public class SoulBindingScreen extends AbstractContainerScreen<SoulBindingMenu> 
         int[] order = buildDisplayOrder(items);
         int startY = y + 20;
         int maxVisible = 4;
+
+        if (selectedIndex >= items.size()) {
+            selectedIndex = -1;
+        }
 
         if (items.isEmpty()) {
             graphics.text(this.font,

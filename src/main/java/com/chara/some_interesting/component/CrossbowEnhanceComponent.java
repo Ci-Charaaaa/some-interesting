@@ -27,19 +27,23 @@ public record CrossbowEnhanceComponent(int normal_count, boolean is_adept, boole
         if (is_soulbound) {
             tooltip.accept(Component.translatable("item.some-interesting.soulbound").withStyle(ChatFormatting.GOLD));
             tooltip.accept(Component.translatable("item.some-interesting.crossbow_normal_count.info", this.normal_count, "MAX").withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", "+80%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", bonusText(cfg.soulArrowBonus)).withStyle(ChatFormatting.GREEN));
         } else if (is_synchronized) {
             tooltip.accept(Component.translatable("item.some-interesting.synchronized").withStyle(ChatFormatting.BLUE));
             tooltip.accept(Component.translatable("item.some-interesting.crossbow_normal_count.info", this.normal_count, cfg.soulThreshold).withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", "+50%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", bonusText(cfg.syncArrowBonus)).withStyle(ChatFormatting.GREEN));
         } else if (is_adept) {
             tooltip.accept(Component.translatable("item.some-interesting.adept").withStyle(ChatFormatting.GREEN));
             tooltip.accept(Component.translatable("item.some-interesting.crossbow_normal_count.info", this.normal_count, cfg.syncThreshold).withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", "+20%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.crossbow.damage_bonus", bonusText(cfg.adeptArrowBonus)).withStyle(ChatFormatting.GREEN));
         } else {
             tooltip.accept(Component.translatable("item.some-interesting.familiarizing").withStyle(ChatFormatting.DARK_GRAY));
             tooltip.accept(Component.translatable("item.some-interesting.crossbow_normal_count.info", this.normal_count, cfg.adeptThreshold).withStyle(ChatFormatting.DARK_GRAY));
         }
+    }
+
+    private static String bonusText(double multiplier) {
+        return String.format(java.util.Locale.ROOT, "+%.0f%%", (multiplier - 1.0D) * 100.0D);
     }
 
     public static void initialize(){

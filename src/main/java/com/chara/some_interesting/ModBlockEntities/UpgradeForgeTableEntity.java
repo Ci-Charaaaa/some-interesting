@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -71,5 +72,18 @@ public class UpgradeForgeTableEntity extends BlockEntity implements ImplementedC
     protected void saveAdditional(ValueOutput output) {
         ContainerHelper.saveAllItems(output, this.items);
         super.saveAdditional(output);
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        this.items.set(RESULT_SLOT, ItemStack.EMPTY);
+        if (this.level != null) {
+            Containers.dropContents(this.level, pos, this);
+        }
     }
 }

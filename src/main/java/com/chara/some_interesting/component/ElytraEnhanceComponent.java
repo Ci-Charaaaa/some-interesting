@@ -27,19 +27,23 @@ public record ElytraEnhanceComponent(int normal_count, boolean is_adept, boolean
         if (is_soulbound) {
             tooltip.accept(Component.translatable("item.some-interesting.soulbound").withStyle(ChatFormatting.GOLD));
             tooltip.accept(Component.translatable("item.some-interesting.elytra_normal_count.info", this.normal_count, "MAX").withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", "30%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", speedText(cfg.soulSpeedBonus)).withStyle(ChatFormatting.GREEN));
         } else if (is_synchronized) {
             tooltip.accept(Component.translatable("item.some-interesting.synchronized").withStyle(ChatFormatting.BLUE));
             tooltip.accept(Component.translatable("item.some-interesting.elytra_normal_count.info", this.normal_count, cfg.soulThreshold).withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", "20%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", speedText(cfg.syncSpeedBonus)).withStyle(ChatFormatting.GREEN));
         } else if (is_adept) {
             tooltip.accept(Component.translatable("item.some-interesting.adept").withStyle(ChatFormatting.GREEN));
             tooltip.accept(Component.translatable("item.some-interesting.elytra_normal_count.info", this.normal_count, cfg.syncThreshold).withStyle(ChatFormatting.DARK_GRAY));
-            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", "10%").withStyle(ChatFormatting.GREEN));
+            tooltip.accept(Component.translatable("item.some-interesting.elytra.speed_boost", speedText(cfg.adeptSpeedBonus)).withStyle(ChatFormatting.GREEN));
         } else {
             tooltip.accept(Component.translatable("item.some-interesting.familiarizing").withStyle(ChatFormatting.DARK_GRAY));
             tooltip.accept(Component.translatable("item.some-interesting.elytra_normal_count.info", this.normal_count, cfg.adeptThreshold).withStyle(ChatFormatting.DARK_GRAY));
         }
+    }
+
+    private static String speedText(double bonus) {
+        return String.format(java.util.Locale.ROOT, "%.1f%%", bonus * 100.0D);
     }
 
     public static void initialize(){
