@@ -74,6 +74,12 @@ jobs:
             TARGET="Minecraft（未标注）"
           fi
 
-          NOTES=$(printf '修复 bug，优化性能，部分重构。\n\n---\n\n适用版本：%s\n\n文件：%s\n' "$TARGET" "$JAR_NAME")
+          # 发布说明默认取本次 tag 所指提交的提交信息
+          COMMIT_MSG=$(git log -1 --pretty=%B | sed -e 's/[[:space:]]*$//')
+          if [ -z "$COMMIT_MSG" ]; then
+            COMMIT_MSG="(no commit message)"
+          fi
+
+          NOTES=$(printf '%s\n\n---\n\n适用版本：%s\n\n文件：%s\n' "$COMMIT_MSG" "$TARGET" "$JAR_NAME")
 
           gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
