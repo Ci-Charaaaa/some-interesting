@@ -1,5 +1,11 @@
 # Build and publish a GitHub Release whenever a version tag is pushed.
-# Tag format examples: beta-0.3.2, v0.3.2
+#
+# Tag format: beta-<mod version>-<minecraft version>, e.g. beta-0.3.4-26.4
+# Each tag points at its own branch, so pushing one tag per Minecraft version
+# (26.1 / 26.2 / 26.3 / 26.4) produces one release per version, each carrying
+# the jar built from that branch.
+#
+# Legacy tags without the Minecraft suffix (beta-0.0.1, v0.3.2) still work.
 
 name: release
 
@@ -34,4 +40,40 @@ jobs:
       - name: publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" build/libs/*.jar --generate-notes --title "${GITHUB_REF_NAME}"
+        run: |
+          set -euo pipefail
+
+          TAG="${GITHUB_REF_NAME}"
+          REST="${TAG#beta-}"
+          REST="${REST#v}"
+          if printf '%s' "$REST" | grep -q -- '-'; then
+            MC_TAG="${REST##*-}"
+            VER="${REST%-*}"
+          else
+            MC_TAG=""
+            VER="$REST"
+          fi
+
+          JAR=$(ls build/libs/*.jar | grep -v -- '-sources.jar' | head -n 1)
+          if [ -z "$JAR" ]; then
+            echo "no jar produced under build/libs"
+            exit 1
+          fi
+          JAR_NAME=$(basename "$JAR")
+
+          MC=$(printf '%s' "$JAR_NAME" | sed -nE 's/^some_interesting-([0-9]+(\.[0-9]+)*)-.*/\1/p')
+          if [ -z "$MC" ]; then
+            MC="$MC_TAG"
+          fi
+
+          if [ -n "$MC" ]; then
+            TITLE="v${VER}-beta ${MC}"
+            TARGET="Minecraft ${MC}"
+          else
+            TITLE="v${VER}-beta"
+            TARGET="Minecraft（未标注）"
+          fi
+
+          NOTES=$(printf '修复 bug，优化性能，部分重构。\n\n---\n\n适用版本：%s\n\n文件：%s\n' "$TARGET" "$JAR_NAME")
+
+          gh release create "$TAG" "$JAR" --title "$TITLE" --notes "$NOTES"
