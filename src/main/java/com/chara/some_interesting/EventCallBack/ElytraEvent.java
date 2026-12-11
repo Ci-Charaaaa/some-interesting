@@ -2,6 +2,7 @@ package com.chara.some_interesting.EventCallBack;
 
 import com.chara.some_interesting.component.ElytraEnhanceComponent;
 import com.chara.some_interesting.config.ModConfig;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,9 @@ public class ElytraEvent {
     private static final Map<UUID, Integer> flightTicks = new HashMap<>();
 
     public static void initialize() {
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                flightTicks.remove(handler.getPlayer().getUUID()));
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
@@ -52,28 +56,33 @@ public class ElytraEvent {
                 boolean nl = !so && normal >= cfg.soulThreshold;
                 if (na || ns || nl) {
                     String name = get_name(chest);
+                    out_sound(player.level(), player);
 
                     if (nl) {
                         chest.set(ElytraEnhanceComponent.ELYTRA_PROFICIENCY_COMPONENT,
                                 new ElytraEnhanceComponent(normal, true, true, true));
                         chest.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.soulDurability));
                         chest.set(DataComponents.REPAIR_COST, 0);
-                        upgrade_text(player, "elytra", "soulbound", name, "max_level", (int)(md * cfg.soulDurability), cfg.soulSpeedBonus * 100 + "%");
+                        upgrade_text(player, "elytra", "soulbound", name, "max_level", (int)(md * cfg.soulDurability), percent(cfg.soulSpeedBonus));
                     } else if (ns) {
                         chest.set(ElytraEnhanceComponent.ELYTRA_PROFICIENCY_COMPONENT,
                                 new ElytraEnhanceComponent(normal, ad, true, so));
                         chest.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.syncDurability));
                         chest.set(DataComponents.REPAIR_COST, 0);
-                        upgrade_text(player, "elytra", "synchronized", name, (int)(md * cfg.syncDurability), cfg.syncSpeedBonus * 100 + "%");
+                        upgrade_text(player, "elytra", "synchronized", name, (int)(md * cfg.syncDurability), percent(cfg.syncSpeedBonus));
                     } else {
                         chest.set(ElytraEnhanceComponent.ELYTRA_PROFICIENCY_COMPONENT,
                                 new ElytraEnhanceComponent(normal, true, sy, so));
                         chest.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.adeptDurability));
                         chest.set(DataComponents.REPAIR_COST, 0);
-                        upgrade_text(player, "elytra", "adept", name, (int)(md * cfg.adeptDurability), cfg.adeptSpeedBonus * 100 + "%");
+                        upgrade_text(player, "elytra", "adept", name, (int)(md * cfg.adeptDurability), percent(cfg.adeptSpeedBonus));
                     }
                 }
             }
         });
+    }
+
+    private static String percent(double bonus) {
+        return String.format(java.util.Locale.ROOT, "%.1f%%", bonus * 100.0D);
     }
 }

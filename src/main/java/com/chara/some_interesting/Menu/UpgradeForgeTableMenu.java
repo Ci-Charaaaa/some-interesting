@@ -140,7 +140,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
             for (int col = 0; col < 3; col++) {
                 int idx = col + row * 3;
                 int sx = MAT_X + col * SLOT, sy = MAT_Y + row * SLOT;
-                this.addSlot(new Slot(container, idx, sx, sy) {
+                this.addSlot(new Slot(container, idx, sx, sy, Slot.Section.INPUT) {
                     @Override
                     public void setChanged() {
                         super.setChanged();
@@ -151,7 +151,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         }
 
         // 工具槽（变更时刷新配方）
-        this.addSlot(new Slot(container, TOOL_SLOT_IDX, TOOL_X, TOOL_Y) {
+        this.addSlot(new Slot(container, TOOL_SLOT_IDX, TOOL_X, TOOL_Y, Slot.Section.INPUT) {
             @Override
             public void setChanged() {
                 super.setChanged();
@@ -160,28 +160,14 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         });
 
         // 结果槽
-        this.addSlot(new Slot(container, RESULT_SLOT_IDX, RESULT_X, RESULT_Y) {
+        this.addSlot(new Slot(container, RESULT_SLOT_IDX, RESULT_X, RESULT_Y, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack stack) { return false; }
 
             @Override
             public void onTake(Player player, ItemStack resultStack) {
                 super.onTake(player, resultStack);
-                // 消耗所有材料（每个非空格子 -1）
-                for (int i = MATERIAL_START; i < MATERIAL_END; i++) {
-                    ItemStack mat = container.getItem(i);
-                    if (!mat.isEmpty()) {
-                        mat.shrink(1);
-                        if (mat.isEmpty()) container.setItem(i, ItemStack.EMPTY);
-                    }
-                }
-                // 消耗工具
-                ItemStack tool = container.getItem(TOOL_SLOT_IDX);
-                if (!tool.isEmpty()) {
-                    tool.shrink(1);
-                    if (tool.isEmpty()) container.setItem(TOOL_SLOT_IDX, ItemStack.EMPTY);
-                }
-                // 清空结果槽并刷新
+                consumeInputs();
                 container.setItem(RESULT_SLOT_IDX, ItemStack.EMPTY);
                 UpgradeForgeTableMenu.this.slotsChanged(container);
             }
@@ -191,12 +177,12 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(inventory, col + row * 9 + 9,
-                        INV_X + col * SLOT, INV_Y + row * SLOT));
+                        INV_X + col * SLOT, INV_Y + row * SLOT, Slot.Section.INVENTORY));
             }
         }
         // 快捷栏
         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(inventory, col, INV_X + col * SLOT, HOTBAR_Y));
+            this.addSlot(new Slot(inventory, col, INV_X + col * SLOT, HOTBAR_Y, Slot.Section.HOTBAR));
         }
     }
 
@@ -210,19 +196,8 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         if (slotIndex == RESULT_SLOT_IDX) {
             if (!moveItemStackTo(stack, INVENTORY_START, INVENTORY_END, true))
                 return ItemStack.EMPTY;
-            // 消耗材料 + 工具（同 onTake）
-            for (int i = MATERIAL_START; i < MATERIAL_END; i++) {
-                ItemStack mat = container.getItem(i);
-                if (!mat.isEmpty()) {
-                    mat.shrink(1);
-                    if (mat.isEmpty()) container.setItem(i, ItemStack.EMPTY);
-                }
-            }
-            ItemStack tool = container.getItem(TOOL_SLOT_IDX);
-            if (!tool.isEmpty()) {
-                tool.shrink(1);
-                if (tool.isEmpty()) container.setItem(TOOL_SLOT_IDX, ItemStack.EMPTY);
-            }
+            consumeInputs();
+            container.setItem(RESULT_SLOT_IDX, ItemStack.EMPTY);
             slot.onQuickCraft(original, stack);
             slotsChanged(container);
         }
@@ -277,6 +252,29 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return container.stillValid(player);
+    }
+
+    private void consumeInputs() {
+        ItemStack tool = container.getItem(TOOL_SLOT_IDX);
+        if (tool.isEmpty()) return;
+        List<ItemStack> grid = getGridItems();
+        boolean matched = false;
+        for (ForgeRecipe recipe : RECIPES) {
+            if (recipe.matches(tool, grid)) {
+                matched = true;
+                break;
+            }
+        }
+        if (!matched) return;
+        for (int i = MATERIAL_START; i < MATERIAL_END; i++) {
+            ItemStack mat = container.getItem(i);
+            if (!mat.isEmpty()) {
+                mat.shrink(1);
+                if (mat.isEmpty()) container.setItem(i, ItemStack.EMPTY);
+            }
+        }
+        tool.shrink(1);
+        if (tool.isEmpty()) container.setItem(TOOL_SLOT_IDX, ItemStack.EMPTY);
     }
 
     @Override

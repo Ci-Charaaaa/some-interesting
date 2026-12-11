@@ -73,23 +73,4 @@ public class GuiditeArmorMaterial {
             new Item.Properties().humanoidArmor(GuiditeArmorMaterial.EMERALD_INSTANCE, ArmorType.BOOTS)
                     .durability(ArmorType.BOOTS.getDurability(GuiditeArmorMaterial.EMERALD_BASE_DURABILITY))
     );
-
-
-
-
-
-
-
-//
-//    public static final int tem(){
-//
-//        int i = ArmorMaterials.DIAMOND.durability();
-//        System.out.println(i);
-//
-//
-//        return 0 ;
-//    }
-
-
-
 }

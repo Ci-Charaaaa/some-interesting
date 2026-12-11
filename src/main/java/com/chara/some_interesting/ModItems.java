@@ -1,6 +1,5 @@
 package com.chara.some_interesting;
 
-import com.chara.some_interesting.component.ModComponent;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.item.v1.FabricItem;

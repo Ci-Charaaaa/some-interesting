@@ -15,6 +15,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
@@ -132,53 +133,11 @@ public class RightEvent {
 				return InteractionResult.PASS;
 			}
 
-			var cfg = ModConfig.get().flint;
-			FlintAndSteelEnhanceComponent comp = held.getOrDefault(
-					FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-					new FlintAndSteelEnhanceComponent(0, false, false, false, false));
-
-			int normal = comp.normal_count() + 1;
-			boolean ad = comp.is_adept();
-			boolean sy = comp.is_synchronized();
-			boolean so = comp.is_soulbound();
-			boolean creeper = comp.has_lit_portal();
-			int md = held.getOrDefault(DataComponents.MAX_DAMAGE, 0);
-
+			FlintAndSteelEnhanceComponent comp = flintComponent(held);
 			held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-					new FlintAndSteelEnhanceComponent(normal, creeper, ad, sy, so));
-
-			boolean na = !ad && normal >= cfg.adeptThreshold;
-			boolean ns = !sy && normal >= cfg.syncThreshold;
-			boolean nl = !so && normal >= cfg.soulThreshold && (!cfg.soulRequiresCreeper || creeper);
-			if (!na && !ns && !nl) return InteractionResult.PASS;
-
-			if (!(world instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
-			out_sound(serverLevel, player);
-			String name = get_name(held);
-
-			if (nl) {
-				held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-						new FlintAndSteelEnhanceComponent(normal, creeper, true, true, true));
-				held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.soulDurability));
-				held.set(DataComponents.REPAIR_COST, 0);
-				upgrade_text(player, "fs", "soulbound", name, "max_level", (int)(md * cfg.soulDurability));
-			} else if (ns) {
-				held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-						new FlintAndSteelEnhanceComponent(normal, creeper, ad, true, so));
-				held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.syncDurability));
-				held.set(DataComponents.REPAIR_COST, 0);
-				upgrade_text(player, "fs", "synchronized", name, (int)(md * cfg.syncDurability));
-				if (!creeper) {
-					player.sendSystemMessage(Component.translatable("item.some-interesting.fs.synchronized.creeper_hint"));
-				}
-			} else {
-				held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-						new FlintAndSteelEnhanceComponent(normal, creeper, true, sy, so));
-				held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.adeptDurability));
-				held.set(DataComponents.REPAIR_COST, 0);
-				upgrade_text(player, "fs", "adept", name, (int)(md * cfg.adeptDurability));
-			}
-
+					new FlintAndSteelEnhanceComponent(comp.normal_count() + 1, comp.creeper_count(),
+							comp.is_adept(), comp.is_synchronized(), comp.is_soulbound()));
+			tryFlintUpgrade(player, world, held);
 			return InteractionResult.PASS;
 		});
 
@@ -186,19 +145,71 @@ public class RightEvent {
 			if (world.isClientSide()) return InteractionResult.PASS;
 			ItemStack held = player.getItemInHand(hand);
 			if (!held.is(Items.FLINT_AND_STEEL)) return InteractionResult.PASS;
-			if (!(entity instanceof Creeper creeper)) return InteractionResult.PASS;
+			if (!(entity instanceof Creeper creeper) || creeper.isIgnited()) return InteractionResult.PASS;
+			if (!(world instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 
 			creeper.ignite();
+			creeper.setSwellDir(1);
+			serverLevel.playSound(null, creeper.getX(), creeper.getY(), creeper.getZ(),
+					net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE, net.minecraft.sounds.SoundSource.PLAYERS,
+					1.0F, serverLevel.getRandom().nextFloat() * 0.4F + 0.8F);
 
-			FlintAndSteelEnhanceComponent comp = held.getOrDefault(
-					FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-					new FlintAndSteelEnhanceComponent(0, false, false, false, false));
+			FlintAndSteelEnhanceComponent comp = flintComponent(held);
 			held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
-					new FlintAndSteelEnhanceComponent(comp.normal_count(), true,
+					new FlintAndSteelEnhanceComponent(comp.normal_count() + 1, comp.creeper_count() + 1,
 							comp.is_adept(), comp.is_synchronized(), comp.is_soulbound()));
-
 			held.hurtAndBreak(1, player, hand);
+			tryFlintUpgrade(player, serverLevel, held);
 			return InteractionResult.SUCCESS;
 		});
     }
+
+	private static FlintAndSteelEnhanceComponent flintComponent(ItemStack stack) {
+		return stack.getOrDefault(
+				FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
+				new FlintAndSteelEnhanceComponent(0, 0, false, false, false));
+	}
+
+	private static void tryFlintUpgrade(Player player, Level world, ItemStack held) {
+		var cfg = ModConfig.get().flint;
+		FlintAndSteelEnhanceComponent comp = flintComponent(held);
+		int normal = comp.normal_count();
+		int creepers = comp.creeper_count();
+		boolean ad = comp.is_adept();
+		boolean sy = comp.is_synchronized();
+		boolean so = comp.is_soulbound();
+		int md = held.getOrDefault(DataComponents.MAX_DAMAGE, 0);
+
+		boolean na = !ad && normal >= cfg.adeptThreshold;
+		boolean ns = !sy && normal >= cfg.syncThreshold && creepers >= cfg.syncCreeperCount;
+		boolean nl = !so && normal >= cfg.soulThreshold && creepers >= cfg.soulCreeperCount;
+		if (!na && !ns && !nl) return;
+		if (!(world instanceof ServerLevel serverLevel)) return;
+
+		out_sound(serverLevel, player);
+		String name = get_name(held);
+
+		if (nl) {
+			held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
+					new FlintAndSteelEnhanceComponent(normal, creepers, true, true, true));
+			held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.soulDurability));
+			held.set(DataComponents.REPAIR_COST, 0);
+			upgrade_text(player, "fs", "soulbound", name, "max_level", (int)(md * cfg.soulDurability));
+		} else if (ns) {
+			held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
+					new FlintAndSteelEnhanceComponent(normal, creepers, true, true, false));
+			held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.syncDurability));
+			held.set(DataComponents.REPAIR_COST, 0);
+			upgrade_text(player, "fs", "synchronized", name, (int)(md * cfg.syncDurability));
+		} else {
+			held.set(FlintAndSteelEnhanceComponent.FS_PROFICIENCY_COMPONENT,
+					new FlintAndSteelEnhanceComponent(normal, creepers, true, sy, so));
+			held.set(DataComponents.MAX_DAMAGE, (int)(md * cfg.adeptDurability));
+			held.set(DataComponents.REPAIR_COST, 0);
+			upgrade_text(player, "fs", "adept", name, (int)(md * cfg.adeptDurability));
+			if (creepers < cfg.syncCreeperCount) {
+				player.sendSystemMessage(Component.translatable("item.some-interesting.fs.synchronized.creeper_hint"));
+			}
+		}
+	}
 }

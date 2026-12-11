@@ -1,4 +1,4 @@
-﻿{
+{
   "item.some-interesting.emerald_sword": "绿宝石剑",
   "item.some-interesting.emerald_pickaxe": "绿宝石镐",
   "item.some-interesting.emerald_shovel": "绿宝石铲",
@@ -122,11 +122,13 @@
   "item.some-interesting.bow.adept.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.bow.adept.durability_up": "  §a✔ 耐久上限提升 20%%（当前：%1$s）",
   "item.some-interesting.bow.adept.damage_up": "  §a✔ 箭矢伤害 ×%1$s",
+  "item.some-interesting.bow.adept.next_goal": "  §e▶ 下次升级需：射击 >%1$s",
 
   "item.some-interesting.bow.synchronized.text.info": "§6✦ 你已精通 %1$s ！",
   "item.some-interesting.bow.synchronized.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.bow.synchronized.durability_up": "  §a✔ 耐久上限提升 50%%（当前：%1$s）",
   "item.some-interesting.bow.synchronized.damage_up": "  §a✔ 箭矢伤害 ×%1$s",
+  "item.some-interesting.bow.synchronized.next_goal": "  §e▶ 下次升级需：射击 >%1$s",
 
   "item.some-interesting.bow.soulbound.text.info": "§6✦ 你已与 %1$s 灵魂相通 ！",
   "item.some-interesting.bow.soulbound.repair_reset": "  §a✔ 附魔修复惩罚已重置",
@@ -142,11 +144,13 @@
   "item.some-interesting.crossbow.adept.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.crossbow.adept.durability_up": "  §a✔ 耐久上限提升 20%%（当前：%1$s）",
   "item.some-interesting.crossbow.adept.damage_up": "  §a✔ 弩箭伤害 ×%1$s",
+  "item.some-interesting.crossbow.adept.next_goal": "  §e▶ 下次升级需：弩击 >%1$s",
 
   "item.some-interesting.crossbow.synchronized.text.info": "§6✦ 你已精通 %1$s ！",
   "item.some-interesting.crossbow.synchronized.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.crossbow.synchronized.durability_up": "  §a✔ 耐久上限提升 50%%（当前：%1$s）",
   "item.some-interesting.crossbow.synchronized.damage_up": "  §a✔ 弩箭伤害 ×%1$s",
+  "item.some-interesting.crossbow.synchronized.next_goal": "  §e▶ 下次升级需：弩击 >%1$s",
 
   "item.some-interesting.crossbow.soulbound.text.info": "§6✦ 你已与 %1$s 灵魂相通 ！",
   "item.some-interesting.crossbow.soulbound.repair_reset": "  §a✔ 附魔修复惩罚已重置",
@@ -160,11 +164,13 @@
   "item.some-interesting.armor.adept.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.armor.adept.durability_up": "  §a✔ 耐久上限提升 20%%（当前：%1$s）",
   "item.some-interesting.armor.adept.damage_up": "  §a✔ 护甲值 +%1$s",
+  "item.some-interesting.armor.adept.next_goal": "  §e▶ 下次升级需：承受伤害 >%1$s",
 
   "item.some-interesting.armor.synchronized.text.info": "§6✦ 你已精通 %1$s ！",
   "item.some-interesting.armor.synchronized.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.armor.synchronized.durability_up": "  §a✔ 耐久上限提升 50%%（当前：%1$s）",
   "item.some-interesting.armor.synchronized.damage_up": "  §a✔ 护甲加成 %1$s",
+  "item.some-interesting.armor.synchronized.next_goal": "  §e▶ 下次升级需：承受伤害 >%1$s",
 
   "item.some-interesting.armor.soulbound.text.info": "§6✦ 你已与 %1$s 灵魂相通 ！",
   "item.some-interesting.armor.soulbound.repair_reset": "  §a✔ 附魔修复惩罚已重置",
@@ -178,11 +184,13 @@
   "item.some-interesting.shield.adept.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.shield.adept.durability_up": "  §a✔ 耐久上限提升 20%%（当前：%1$s）",
   "item.some-interesting.shield.adept.damage_up": "  §a✔ 击退抗性 +%1$s",
+  "item.some-interesting.shield.adept.next_goal": "  §e▶ 下次升级需：格挡 >%1$s",
 
   "item.some-interesting.shield.synchronized.text.info": "§6✦ 你已精通 %1$s ！",
   "item.some-interesting.shield.synchronized.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.shield.synchronized.durability_up": "  §a✔ 耐久上限提升 50%%（当前：%1$s）",
   "item.some-interesting.shield.synchronized.damage_up": "  §a✔ 击退抗性 +%1$s",
+  "item.some-interesting.shield.synchronized.next_goal": "  §e▶ 下次升级需：格挡 >%1$s",
 
   "item.some-interesting.shield.soulbound.text.info": "§6✦ 你已与 %1$s 灵魂相通 ！",
   "item.some-interesting.shield.soulbound.repair_reset": "  §a✔ 附魔修复惩罚已重置",
@@ -197,11 +205,13 @@
   "item.some-interesting.trident.adept.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.trident.adept.durability_up": "  §a✔ 耐久上限提升 20%%（当前：%1$s）",
   "item.some-interesting.trident.adept.damage_up": "  §a✔ 伤害 +%1$s",
+  "item.some-interesting.trident.adept.next_goal": "  §e▶ 下次升级需：近战 >%1$s + 投掷 >%2$s",
 
   "item.some-interesting.trident.synchronized.text.info": "§6✦ 你已精通 %1$s ！",
   "item.some-interesting.trident.synchronized.repair_reset": "  §a✔ 附魔修复惩罚已重置",
   "item.some-interesting.trident.synchronized.durability_up": "  §a✔ 耐久上限提升 50%%（当前：%1$s）",
   "item.some-interesting.trident.synchronized.damage_up": "  §a✔ 伤害 +%1$s",
+  "item.some-interesting.trident.synchronized.next_goal": "  §e▶ 下次升级需：近战 >%1$s + 投掷 >%2$s",
 
   "item.some-interesting.trident.soulbound.text.info": "§6✦ 你已与 %1$s 灵魂相通 ！",
   "item.some-interesting.trident.soulbound.repair_reset": "  §a✔ 附魔修复惩罚已重置",
@@ -424,7 +434,8 @@
   "config.some-interesting.adept_lure": "粗通 钓鱼效率",
   "config.some-interesting.sync_lure": "精通 钓鱼效率",
   "config.some-interesting.soul_lure": "灵魂 钓鱼效率",
-  "config.some-interesting.soul_requires_creeper": "灵魂相通需点燃苦力怕",
+  "config.some-interesting.sync_creeper": "默契需点燃苦力怕数",
+  "config.some-interesting.soul_creeper": "灵魂相通需点燃苦力怕数",
 
   "advancements.some-interesting.root.title": "Some Interesting",
   "advancements.some-interesting.root.description": "一切奇思妙想，从此开始",
