@@ -10,14 +10,6 @@ public interface ImplementedContainer extends Container {
 
     NonNullList<ItemStack> getItems();
 
-    static ImplementedContainer of(NonNullList<ItemStack> items) {
-        return () -> items;
-    }
-
-    static ImplementedContainer ofSize(int size) {
-        return of(NonNullList.withSize(size, ItemStack.EMPTY));
-    }
-
     @Override
     default int getContainerSize() {
         return this.getItems().size();
@@ -62,11 +54,11 @@ public interface ImplementedContainer extends Container {
 
     @Override
     default void clearContent() {
-        this.getItems().clear();
-    }
-
-    @Override
-    default void setChanged() {
+        NonNullList<ItemStack> items = this.getItems();
+        for (int i = 0; i < items.size(); i++) {
+            items.set(i, ItemStack.EMPTY);
+        }
+        this.setChanged();
     }
 
     @Override

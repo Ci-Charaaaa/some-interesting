@@ -39,7 +39,11 @@ public class ArrowDamageMixin {
 
         double multiplier = 1.0;
 
-        ItemStack weapon = player.getMainHandItem();
+        ItemStack weapon = stack;
+        if (!weapon.is(Items.BOW) && !weapon.is(Items.CROSSBOW) && !weapon.is(Items.TRIDENT)) {
+            ItemStack firedFrom = arrow.getWeaponItem();
+            weapon = firedFrom != null && !firedFrom.isEmpty() ? firedFrom : player.getMainHandItem();
+        }
         if (weapon.is(Items.BOW)) {
             BowEnhanceComponent comp = weapon.getOrDefault(
                     BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
@@ -80,8 +84,8 @@ public class ArrowDamageMixin {
             }
         }
 
-        if (stack.is(Items.TRIDENT)) {
-            TridentEnhanceComponent comp = stack.getOrDefault(
+        if (weapon.is(Items.TRIDENT)) {
+            TridentEnhanceComponent comp = weapon.getOrDefault(
                     TridentEnhanceComponent.TRIDENT_PROFICIENCY_COMPONENT,
                     new TridentEnhanceComponent(0, 0, false, false, false));
             if (comp.is_soulbound()) {
