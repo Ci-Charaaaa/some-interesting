@@ -1,4 +1,4 @@
-﻿{
+{
   "item.some-interesting.emerald_sword": "綠寶石劍",
   "item.some-interesting.emerald_pickaxe": "綠寶石鎬",
   "item.some-interesting.emerald_shovel": "綠寶石鏟",
@@ -433,7 +433,8 @@
   "config.some-interesting.adept_lure": "粗通 釣魚效率",
   "config.some-interesting.sync_lure": "精通 釣魚效率",
   "config.some-interesting.soul_lure": "靈魂 釣魚效率",
-  "config.some-interesting.soul_requires_creeper": "靈魂相通需點燃苦力怕",
+  "config.some-interesting.sync_creeper": "默契需點燃苦力怕數",
+  "config.some-interesting.soul_creeper": "靈魂相通需點燃苦力怕數",
   "advancements.some-interesting.side.jump_apple.description": "製作並吃下一個跳躍蘋果",
   "advancements.some-interesting.side.jump_apple.title": "我要起飛了！",
   "advancements.some-interesting.side.eat_leaves.description": "第一次食用樹葉",

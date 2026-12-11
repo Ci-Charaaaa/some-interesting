@@ -1,4 +1,4 @@
-﻿{
+{
   "item.some-interesting.emerald_sword": "Emerald Sword",
   "item.some-interesting.emerald_pickaxe": "Emerald Pickaxe",
   "item.some-interesting.emerald_shovel": "Emerald Shovel",
@@ -433,7 +433,8 @@
   "config.some-interesting.adept_lure": "Adept Lure",
   "config.some-interesting.sync_lure": "Sync Lure",
   "config.some-interesting.soul_lure": "Soul Lure",
-  "config.some-interesting.soul_requires_creeper": "Soul Requires Creeper",
+  "config.some-interesting.sync_creeper": "Sync Requires Creepers",
+  "config.some-interesting.soul_creeper": "Soul Requires Creepers",
 
   "advancements.some-interesting.root.title": "Some Interesting",
   "advancements.some-interesting.root.description": "Where interesting ideas begin",

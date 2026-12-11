@@ -185,9 +185,9 @@ public class ModConfigScreen {
         cat.addEntry(e.startIntField(t("sync_threshold_sec"), c.syncThreshold).setDefaultValue(480).setSaveConsumer(v -> c.syncThreshold = v).build());
         cat.addEntry(e.startIntField(t("soul_threshold_sec"), c.soulThreshold).setDefaultValue(960).setSaveConsumer(v -> c.soulThreshold = v).build());
         addDurability(cat, e, c.adeptDurability, c.syncDurability, c.soulDurability, 1.2, 1.5, 1.8, v -> c.adeptDurability = v, v -> c.syncDurability = v, v -> c.soulDurability = v);
-        cat.addEntry(e.startDoubleField(t("adept_speed"), c.adeptSpeedBonus).setDefaultValue(0.01).setSaveConsumer(v -> c.adeptSpeedBonus = v).build());
-        cat.addEntry(e.startDoubleField(t("sync_speed"), c.syncSpeedBonus).setDefaultValue(0.02).setSaveConsumer(v -> c.syncSpeedBonus = v).build());
-        cat.addEntry(e.startDoubleField(t("soul_speed"), c.soulSpeedBonus).setDefaultValue(0.03).setSaveConsumer(v -> c.soulSpeedBonus = v).build());
+        cat.addEntry(e.startDoubleField(t("adept_speed"), c.adeptSpeedBonus).setDefaultValue(0.05).setSaveConsumer(v -> c.adeptSpeedBonus = v).build());
+        cat.addEntry(e.startDoubleField(t("sync_speed"), c.syncSpeedBonus).setDefaultValue(0.15).setSaveConsumer(v -> c.syncSpeedBonus = v).build());
+        cat.addEntry(e.startDoubleField(t("soul_speed"), c.soulSpeedBonus).setDefaultValue(0.30).setSaveConsumer(v -> c.soulSpeedBonus = v).build());
     }
 
     private static void fishingCategory(ConfigBuilder b, ConfigEntryBuilder e, ModConfig.FishingConfig c) {
@@ -214,10 +214,11 @@ public class ModConfigScreen {
 
     private static void flintCategory(ConfigBuilder b, ConfigEntryBuilder e, ModConfig.FlintConfig c) {
         ConfigCategory cat = b.getOrCreateCategory(t("flint"));
-        cat.addEntry(e.startIntField(t("adept_threshold"), c.adeptThreshold).setDefaultValue(60).setSaveConsumer(v -> c.adeptThreshold = v).build());
-        cat.addEntry(e.startIntField(t("sync_threshold"), c.syncThreshold).setDefaultValue(180).setSaveConsumer(v -> c.syncThreshold = v).build());
-        cat.addEntry(e.startIntField(t("soul_threshold"), c.soulThreshold).setDefaultValue(500).setSaveConsumer(v -> c.soulThreshold = v).build());
-        cat.addEntry(e.startBooleanToggle(t("soul_requires_creeper"), c.soulRequiresCreeper).setDefaultValue(true).setSaveConsumer(v -> c.soulRequiresCreeper = v).build());
+        cat.addEntry(e.startIntField(t("adept_threshold"), c.adeptThreshold).setDefaultValue(30).setSaveConsumer(v -> c.adeptThreshold = v).build());
+        cat.addEntry(e.startIntField(t("sync_threshold"), c.syncThreshold).setDefaultValue(90).setSaveConsumer(v -> c.syncThreshold = v).build());
+        cat.addEntry(e.startIntField(t("soul_threshold"), c.soulThreshold).setDefaultValue(250).setSaveConsumer(v -> c.soulThreshold = v).build());
+        cat.addEntry(e.startIntField(t("sync_creeper"), c.syncCreeperCount).setDefaultValue(1).setSaveConsumer(v -> c.syncCreeperCount = v).build());
+        cat.addEntry(e.startIntField(t("soul_creeper"), c.soulCreeperCount).setDefaultValue(3).setSaveConsumer(v -> c.soulCreeperCount = v).build());
         addDurability(cat, e, c.adeptDurability, c.syncDurability, c.soulDurability, 1.2, 1.5, 1.8, v -> c.adeptDurability = v, v -> c.syncDurability = v, v -> c.soulDurability = v);
     }
 

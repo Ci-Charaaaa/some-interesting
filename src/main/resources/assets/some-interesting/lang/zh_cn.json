@@ -1,4 +1,4 @@
-﻿{
+{
   "item.some-interesting.emerald_sword": "绿宝石剑",
   "item.some-interesting.emerald_pickaxe": "绿宝石镐",
   "item.some-interesting.emerald_shovel": "绿宝石铲",
@@ -434,7 +434,8 @@
   "config.some-interesting.adept_lure": "粗通 钓鱼效率",
   "config.some-interesting.sync_lure": "精通 钓鱼效率",
   "config.some-interesting.soul_lure": "灵魂 钓鱼效率",
-  "config.some-interesting.soul_requires_creeper": "灵魂相通需点燃苦力怕",
+  "config.some-interesting.sync_creeper": "默契需点燃苦力怕数",
+  "config.some-interesting.soul_creeper": "灵魂相通需点燃苦力怕数",
 
   "advancements.some-interesting.root.title": "Some Interesting",
   "advancements.some-interesting.root.description": "一切奇思妙想，从此开始",
