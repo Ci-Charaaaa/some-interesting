@@ -26,16 +26,19 @@ import static com.chara.some_interesting.EventCallBack.AttackEvent.*;
 public class ArmorEvent {
 
     private static final Map<UUID, Float> lastHealth = new HashMap<>();
-    private static final Map<UUID, Integer> shieldDura = new HashMap<>();
+    private static final Map<UUID, ShieldState> shieldState = new HashMap<>();
     private static final Identifier ARMOR_PRO = Identifier.fromNamespaceAndPath("some-interesting", "armor_protection");
     private static final Identifier ARMOR_TGH = Identifier.fromNamespaceAndPath("some-interesting", "armor_toughness");
     private static final Identifier SHIELD_KNOCK = Identifier.fromNamespaceAndPath("some-interesting", "shield_knockback");
+
+    private record ShieldState(ItemStack stack, int damage) {
+    }
 
     public static void initialize() {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID uid = handler.getPlayer().getUUID();
             lastHealth.remove(uid);
-            shieldDura.remove(uid);
+            shieldState.remove(uid);
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -55,13 +58,13 @@ public class ArmorEvent {
                         ? player.getMainHandItem() : null;
                 if (shield != null) {
                     int curDura = shield.getOrDefault(DataComponents.DAMAGE, 0);
-                    Integer prevDura = shieldDura.get(uid);
-                    if (prevDura != null && curDura > prevDura) {
+                    ShieldState prevShield = shieldState.get(uid);
+                    if (prevShield != null && prevShield.stack() == shield && curDura > prevShield.damage()) {
                         shieldUpgrade(player, player.level(), shield);
                     }
-                    shieldDura.put(uid, curDura);
+                    shieldState.put(uid, new ShieldState(shield, curDura));
                 } else {
-                    shieldDura.remove(uid);
+                    shieldState.remove(uid);
                 }
             }
         });

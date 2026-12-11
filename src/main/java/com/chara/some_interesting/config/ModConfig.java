@@ -234,9 +234,9 @@ public class ModConfig {
         public double syncDurability = 1.5;
         public double soulDurability = 1.8;
 
-        public double adeptSpeedBonus = 0.01;
-        public double syncSpeedBonus = 0.02;
-        public double soulSpeedBonus = 0.03;
+        public double adeptSpeedBonus = 0.05;
+        public double syncSpeedBonus = 0.15;
+        public double soulSpeedBonus = 0.30;
     }
 
     public static class FishingConfig {
@@ -268,10 +268,11 @@ public class ModConfig {
     }
 
     public static class FlintConfig {
-        public int adeptThreshold = 60;
-        public int syncThreshold = 180;
-        public int soulThreshold = 500;
-        public boolean soulRequiresCreeper = true;
+        public int adeptThreshold = 30;
+        public int syncThreshold = 90;
+        public int soulThreshold = 250;
+        public int syncCreeperCount = 1;
+        public int soulCreeperCount = 3;
 
         public double adeptDurability = 1.2;
         public double syncDurability = 1.5;

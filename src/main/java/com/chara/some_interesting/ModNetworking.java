@@ -39,7 +39,7 @@ public class ModNetworking {
         ServerPlayNetworking.registerGlobalReceiver(OpenSoulBindingPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
 
-            String key = player.getScoreboardName();
+            String key = BoundItemStorage.getPlayerKey(player);
             if (shownIntro.add(key)) {
                 player.sendSystemMessage(Component.translatable("screen.some-interesting.intro.title"));
                 player.sendSystemMessage(Component.translatable("screen.some-interesting.intro.bind"));
@@ -63,13 +63,6 @@ public class ModNetworking {
                 int index = payload.index();
                 String key = BoundItemStorage.getPlayerKey(player);
                 if (index >= 0 && index < items.size()) {
-                    if (BoundItemStorage.get().isOnCooldown(key, index)) {
-                        long remaining = BoundItemStorage.get().getRemainingCooldownMs(key, index);
-                        long hours = remaining / 3600000;
-                        long minutes = (remaining % 3600000) / 60000;
-                        player.sendSystemMessage(Component.translatable(
-                                "screen.some-interesting.cooldown", hours, minutes));
-                    }
                     menu.setSelectedBoundItem(items.get(index), index, key);
                 } else {
                     menu.setSelectedBoundItem(net.minecraft.world.item.ItemStack.EMPTY, -1, key);
@@ -79,11 +72,15 @@ public class ModNetworking {
 
         ServerPlayNetworking.registerGlobalReceiver(ToggleFavoritePayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
+            if (!(player.containerMenu instanceof SoulBindingMenu)) {
+                return;
+            }
             List<net.minecraft.world.item.ItemStack> items = BoundItemStorage.get().getBoundItems(player);
             int index = payload.index();
             if (index >= 0 && index < items.size()) {
                 boolean current = items.get(index).getOrDefault(BindingStoneItem.FAVORITED, false);
                 items.get(index).set(BindingStoneItem.FAVORITED, !current);
+                BoundItemStorage.get().markDirty();
                 syncBoundItems(player);
             }
         });

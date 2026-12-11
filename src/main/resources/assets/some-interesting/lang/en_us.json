@@ -1,4 +1,4 @@
-﻿{
+{
   "item.some-interesting.emerald_sword": "Emerald Sword",
   "item.some-interesting.emerald_pickaxe": "Emerald Pickaxe",
   "item.some-interesting.emerald_shovel": "Emerald Shovel",
@@ -30,7 +30,7 @@
 
   "item.some-interesting.swords.synchronized.text.info": "§6✦ You have mastered %1$s !",
   "item.some-interesting.swords.synchronized.repair_reset": "  §a✔ Enchantment repair cost reset",
-  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ Max durability +20%% (now: %1$s)",
+  "item.some-interesting.swords.synchronized.durability_up": "  §a✔ Max durability +50%% (now: %1$s)",
   "item.some-interesting.swords.synchronized.damage_up": "  §a✔ Gain %1$s bonus damage",
 
   "item.some-interesting.swords.soulbound.text.info": "§6✦ You are soulbound with %1$s !",
@@ -433,7 +433,8 @@
   "config.some-interesting.adept_lure": "Adept Lure",
   "config.some-interesting.sync_lure": "Sync Lure",
   "config.some-interesting.soul_lure": "Soul Lure",
-  "config.some-interesting.soul_requires_creeper": "Soul Requires Creeper",
+  "config.some-interesting.sync_creeper": "Sync Requires Creepers",
+  "config.some-interesting.soul_creeper": "Soul Requires Creepers",
 
   "advancements.some-interesting.root.title": "Some Interesting",
   "advancements.some-interesting.root.description": "Where interesting ideas begin",

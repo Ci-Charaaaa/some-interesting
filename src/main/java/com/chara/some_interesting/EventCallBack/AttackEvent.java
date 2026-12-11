@@ -402,7 +402,8 @@ public class AttackEvent {
     }
 
     public static boolean is_Crit(Player player){
-        return player.fallDistance > 0.0F
+        return player.getAttackStrengthScale(0.5F) > 0.9F
+                && player.fallDistance > 0.0F
                 && !player.onGround()
                 && !player.isInWater()
                 && !player.hasEffect(MobEffects.BLINDNESS)
@@ -414,12 +415,10 @@ public class AttackEvent {
             builder.add(Attributes.ATTACK_DAMAGE,
                     new AttributeModifier(id, multiple_value, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),
                     EquipmentSlotGroup.MAINHAND);
-            heldstack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
         }else{
             builder.add(Attributes.MINING_EFFICIENCY,
                     new AttributeModifier(id, multiple_value, AttributeModifier.Operation.ADD_VALUE),
                     EquipmentSlotGroup.MAINHAND);
-            heldstack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
         }
     }
 

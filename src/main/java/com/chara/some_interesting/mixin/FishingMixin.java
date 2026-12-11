@@ -22,8 +22,6 @@ import static com.chara.some_interesting.EventCallBack.AttackEvent.*;
 public class FishingMixin {
 
     @Shadow
-    private int nibble;
-    @Shadow
     private int luck;
 
     @Inject(at = @At("TAIL"), method = "<init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;II)V")
@@ -46,8 +44,34 @@ public class FishingMixin {
     }
 
     @Inject(at = @At("HEAD"), method = "retrieve")
-    private void testmod$onRetrieve(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
+    private void testmod$applyLuck(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         FishingHook hook = (FishingHook)(Object)this;
+        if (!(hook.level() instanceof ServerLevel)) return;
+        if (!(hook.getPlayerOwner() instanceof Player player)) return;
+
+        ItemStack rod = player.getMainHandItem();
+        if (!rod.is(Items.FISHING_ROD)) return;
+
+        FishingRodEnhanceComponent comp = rod.getOrDefault(
+                FishingRodEnhanceComponent.FISHING_PROFICIENCY_COMPONENT,
+                new FishingRodEnhanceComponent(0, false, false, false));
+
+        int luckBonus = 0;
+        if (comp.is_soulbound()) luckBonus = ModConfig.get().fishing.soulLuckBonus;
+        else if (comp.is_synchronized()) luckBonus = ModConfig.get().fishing.syncLuckBonus;
+        else if (comp.is_adept()) luckBonus = ModConfig.get().fishing.adeptLuckBonus;
+
+        if (luckBonus > 0) {
+            ((FishingHookAccessor) hook).setLuck(this.luck + luckBonus);
+        }
+    }
+
+    @Inject(at = @At("RETURN"), method = "retrieve")
+    private void testmod$onRetrieve(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
+        if (cir.getReturnValueI() <= 0) return;
+
+        FishingHook hook = (FishingHook)(Object)this;
+        if (!(hook.level() instanceof ServerLevel serverLevel)) return;
         if (!(hook.getPlayerOwner() instanceof Player player)) return;
 
         ItemStack rod = player.getMainHandItem();
@@ -62,14 +86,6 @@ public class FishingMixin {
         boolean so = comp.is_soulbound();
         int md = rod.getOrDefault(DataComponents.MAX_DAMAGE, 0);
 
-        int luckBonus = 0;
-        if (so) luckBonus = ModConfig.get().fishing.soulLuckBonus;
-        else if (sy) luckBonus = ModConfig.get().fishing.syncLuckBonus;
-        else if (ad) luckBonus = ModConfig.get().fishing.adeptLuckBonus;
-        if (luckBonus > 0) {
-            ((FishingHookAccessor) hook).setLuck(this.luck + luckBonus);
-        }
-
         rod.set(FishingRodEnhanceComponent.FISHING_PROFICIENCY_COMPONENT,
                 new FishingRodEnhanceComponent(normal, ad, sy, so));
 
@@ -78,7 +94,6 @@ public class FishingMixin {
         boolean nl = !so && normal >= ModConfig.get().fishing.soulThreshold;
         if (!na && !ns && !nl) return;
 
-        if (!(hook.level() instanceof ServerLevel serverLevel)) return;
         out_sound(serverLevel, player);
         String name = get_name(rod);
 
