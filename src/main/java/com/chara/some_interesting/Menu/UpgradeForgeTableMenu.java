@@ -167,7 +167,9 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
             @Override
             public void onTake(Player player, ItemStack resultStack) {
                 super.onTake(player, resultStack);
+                // 消耗所有材料（每个非空格子 -1）以及工具
                 consumeInputs();
+                // 清空结果槽并刷新
                 container.setItem(RESULT_SLOT_IDX, ItemStack.EMPTY);
                 UpgradeForgeTableMenu.this.slotsChanged(container);
             }
@@ -196,6 +198,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
         if (slotIndex == RESULT_SLOT_IDX) {
             if (!moveItemStackTo(stack, INVENTORY_START, INVENTORY_END, true))
                 return ItemStack.EMPTY;
+            // 消耗材料 + 工具（同 onTake）
             consumeInputs();
             container.setItem(RESULT_SLOT_IDX, ItemStack.EMPTY);
             slot.onQuickCraft(original, stack);
@@ -266,6 +269,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
             }
         }
         if (!matched) return;
+        // 消耗所有材料（每个非空格子 -1）
         for (int i = MATERIAL_START; i < MATERIAL_END; i++) {
             ItemStack mat = container.getItem(i);
             if (!mat.isEmpty()) {
@@ -273,6 +277,7 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
                 if (mat.isEmpty()) container.setItem(i, ItemStack.EMPTY);
             }
         }
+        // 消耗工具
         tool.shrink(1);
         if (tool.isEmpty()) container.setItem(TOOL_SLOT_IDX, ItemStack.EMPTY);
     }
