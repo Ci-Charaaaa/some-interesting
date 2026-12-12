@@ -42,3 +42,9 @@ replay_*.log
 # workbuddy
 
 .workbuddy/
+
+# 本地过程文档（仅供本地查阅，不入库）
+
+docs/CODE_REVIEW_*.md
+docs/FIX_LOG_*.md
+docs/PROJECT_OVERVIEW.md
