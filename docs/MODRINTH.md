@@ -1,3 +1,11 @@
+## Modrinth 短简介（Summary）
+
+> 上限 256 字符，当前 248 字符。直接粘贴到 Modrinth 项目设置里的 Summary 字段。
+
+Adds emerald gear & proficiency (items grow with use). Upgrade Forge swaps materials (stone→iron). K-key UI & Binding Stones/Powder track bound items with timestamps. Each binding gives one free full-durability copy; rebind to renew. Early testing.
+
+---
+
 # 📖 简介 | Introduction
 
 这是一款为 Minecraft (Fabric) 设计的模组。
