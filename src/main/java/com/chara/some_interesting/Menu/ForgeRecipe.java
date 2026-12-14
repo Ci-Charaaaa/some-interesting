@@ -50,7 +50,9 @@ public record ForgeRecipe(
                     || type == DataComponents.MAX_DAMAGE
                     || type == DataComponents.ATTRIBUTE_MODIFIERS
                     || type == DataComponents.TOOL
-                    || type == DataComponents.ITEM_MODEL)
+                    || type == DataComponents.ITEM_MODEL
+                    // 生成实体的物品（船/矿车/刷怪蛋）靠该组件决定实体类型，必须沿用产物自身的
+                    || type == DataComponents.ENTITY_DATA)
                 continue;
 
             if (type == DataComponents.ITEM_NAME) {

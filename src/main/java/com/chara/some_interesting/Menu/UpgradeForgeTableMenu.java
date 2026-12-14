@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import static net.minecraft.world.item.Items.*;
 
@@ -38,7 +39,15 @@ public class UpgradeForgeTableMenu extends AbstractContainerMenu {
     private static final int[] BOOTS_BOTTOM     = {3, 5, 6, 8};
 
     // ====== 配方表 ======
-    private static final List<ForgeRecipe> RECIPES = createRecipes();
+    // 允许其他模组经 api.ForgeRecipeApi 追加配方，故用写时复制列表
+    private static final List<ForgeRecipe> RECIPES = new CopyOnWriteArrayList<>(createRecipes());
+
+    /** 供 {@link com.chara.some_interesting.api.ForgeRecipeApi} 调用：追加外部配方，重复注册同一实例忽略。 */
+    public static void addExternalRecipe(ForgeRecipe recipe) {
+        if (!RECIPES.contains(recipe)) {
+            RECIPES.add(recipe);
+        }
+    }
 
     private static List<ForgeRecipe> createRecipes() {
         List<ForgeRecipe> list = new ArrayList<>();
