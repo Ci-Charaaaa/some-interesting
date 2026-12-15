@@ -48,7 +48,6 @@ public class ModItems{
                 //添加物品的地方，此处添加一套绿宝石工具
                 output.accept(ModItems.EMERALD_SWORD);
                 output.accept(ModItems.EMERALD_PICKAXE);
-                output.accept(ModItems.USELESS_ITEM);
                 output.accept(ModItems.EMERALD_SHOVEL);
                 output.accept(ModItems.EMERALD_HOE);
                 output.accept(ModItems.EMERALD_AXE);
@@ -106,7 +105,6 @@ public class ModItems{
 
     //这是全局声明一个新的物品实例，Item::new是Item的构造器，
     //其传参和返回值与Function<Item.properties,T>一致，所以直接把构造器当接口实现用了，
-    public static final Item USELESS_ITEM = register("useless_item",Item::new,new Item.Properties());
 
     public static final Item BINDING_STONE = register("binding_stone",BindingStoneItem::new,new Item.Properties().stacksTo(16));
 

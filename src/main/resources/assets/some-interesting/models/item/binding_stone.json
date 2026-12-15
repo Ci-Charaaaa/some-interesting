@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "some-interesting:item/useless_item"
+    "layer0": "some-interesting:item/binding_stone"
   }
 }
