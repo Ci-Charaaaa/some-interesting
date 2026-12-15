@@ -1,13 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "# #",
-    " / ",
-    "# #"
+    "#O#",
+    "O/O",
+    "#O#"
   ],
   "key": {
     "#": "minecraft:emerald",
-    "/": "minecraft:crafting_table"
+    "/": "minecraft:crafting_table",
+    "O": "minecraft:obsidian"
   },
   "result": {
     "id": "some-interesting:upgrade_forge_table",
