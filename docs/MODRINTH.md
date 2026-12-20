@@ -1,12 +1,8 @@
-## Modrinth 摘要（Summary，上限 256 字符，二选一）
+## Modrinth 摘要（Summary，上限 256 字符，中英合并）
 
-**English**（252 / 256）：
+当前 224 / 256 字符，直接粘贴到 Summary 字段：
 
-Adds emerald gear & proficiency (items grow with use). Upgrade Forge swaps materials (stone→iron). K-key UI & Binding Dust track bound items with timestamps. Each binding can be re-crafted once as a full-durability copy; rebind to renew. Early testing.
-
-**中文**（161 / 256）：
-
-《Some Interesting》Fabric 模组：新增全套绿宝石装备、4 阶段熟练度系统（16 类装备随使用成长并获得属性加成）、可保留进度的升锻台，以及 K 键灵魂绑定界面——用绑定粉绑定装备并记录时间，每次绑定可用原版材料重铸一次满耐久副本。另有跳跃苹果与可食用树叶。支持 MC 26.1–26.4，早期测试中。
+Minecraft Fabric mod: emerald gear, use-based proficiency, material Upgrade Forge, and a K-key Soul Binding UI that lets you re-craft each bound item once. | Minecraft Fabric 模组：绿宝石装备、随使用成长的熟练度、升锻台，以及 K 键灵魂绑定界面（每件绑定物品可重铸一次）。
 
 ---
 
