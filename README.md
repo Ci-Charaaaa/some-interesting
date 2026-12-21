@@ -79,4 +79,4 @@ cd some-interesting-26.1.1
 
 ## 许可证
 
-本项目使用 [Apache 2.0](LICENSE) 许可证。
+本项目使用 [MITNC-1.0](LICENSE)（MIT + No Claude）许可证：对任何个人或实体授予与 MIT 相同的宽松权利，但排除 Anthropic, PBC 及其关联方。该许可证属于源码可用（source-available）许可，而非 OSI 标准开源许可。
