@@ -5,6 +5,7 @@
 	"mixins": [
 		"ArrowDamageMixin",
 		"ArrowDamageAccessor",
+		"BowProficiencyMixin",
 		"SpearMixin",
 		"FishingMixin",
 		"FishingHookAccessor",

@@ -88,6 +88,22 @@ public class RangedEvent {
         });
     }
 
+    public static void onBowShot(Player player, ItemStack heldstack) {
+        BowEnhanceComponent comp = heldstack.getOrDefault(
+                BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
+                new BowEnhanceComponent(0, false, false, false));
+        int normal_count = comp.normal_count() + 1;
+        boolean is_adept = comp.is_adept();
+        boolean is_synchronized = comp.is_synchronized();
+        boolean is_soulbound = comp.is_soulbound();
+        int max_damage = heldstack.getOrDefault(DataComponents.MAX_DAMAGE, 0);
+
+        heldstack.set(BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
+                new BowEnhanceComponent(normal_count, is_adept, is_synchronized, is_soulbound));
+
+        processBowUpgrade(player, heldstack, normal_count, is_adept, is_synchronized, is_soulbound, max_damage);
+    }
+
     public static void processBowUpgrade(Player player, ItemStack heldstack,
                                           int normal_count, boolean is_adept, boolean is_synchronized, boolean is_soulbound,
                                           int max_damage) {

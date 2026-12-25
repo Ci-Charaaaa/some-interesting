@@ -24,7 +24,7 @@
 - Fabric Loader ≥ 0.19.2（26.4 需 ≥ 0.20.1）、Fabric API、Java ≥ 25
 - 本地化：简体中文 / 繁體中文 / English / 日本語
 
-早期测试阶段（beta-0.3.5），欢迎在 GitHub 提交 Issue。
+早期测试阶段（beta-0.3.6），欢迎在 GitHub 提交 Issue。
 
 ---
 
@@ -46,4 +46,4 @@ Some Interesting is a Fabric mod for Minecraft that adds a full set of emerald t
 - Fabric Loader ≥ 0.19.2 (26.4 requires ≥ 0.20.1), Fabric API, Java ≥ 25
 - Localization: English / 简体中文 / 繁體中文 / 日本語
 
-Early testing (beta-0.3.5). Please open issues on GitHub for bugs or suggestions.
+Early testing (beta-0.3.6). Please open issues on GitHub for bugs or suggestions.

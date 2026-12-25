@@ -1,11 +1,9 @@
 package com.chara.some_interesting.mixin;
 
-import com.chara.some_interesting.EventCallBack.RangedEvent;
 import com.chara.some_interesting.component.BowEnhanceComponent;
 import com.chara.some_interesting.component.CrossbowEnhanceComponent;
 import com.chara.some_interesting.component.TridentEnhanceComponent;
 import com.chara.some_interesting.config.ModConfig;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -48,25 +46,11 @@ public class ArrowDamageMixin {
             BowEnhanceComponent comp = weapon.getOrDefault(
                     BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
                     new BowEnhanceComponent(0, false, false, false));
-            int normal_count = comp.normal_count();
-            boolean is_adept = comp.is_adept();
-            boolean is_synchronized = comp.is_synchronized();
-            boolean is_soulbound = comp.is_soulbound();
-            int max_damage = weapon.getOrDefault(DataComponents.MAX_DAMAGE, 0);
-
-            weapon.set(BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
-                    new BowEnhanceComponent(++normal_count, is_adept, is_synchronized, is_soulbound));
-
-            RangedEvent.processBowUpgrade(player, weapon, normal_count, is_adept, is_synchronized, is_soulbound, max_damage);
-
-            BowEnhanceComponent updated = weapon.getOrDefault(
-                    BowEnhanceComponent.BOW_PROFICIENCY_COMPONENT,
-                    new BowEnhanceComponent(0, false, false, false));
-            if (updated.is_soulbound()) {
+            if (comp.is_soulbound()) {
                 multiplier = ModConfig.get().bow.soulArrowBonus;
-            } else if (updated.is_synchronized()) {
+            } else if (comp.is_synchronized()) {
                 multiplier = ModConfig.get().bow.syncArrowBonus;
-            } else if (updated.is_adept()) {
+            } else if (comp.is_adept()) {
                 multiplier = ModConfig.get().bow.adeptArrowBonus;
             }
         }
